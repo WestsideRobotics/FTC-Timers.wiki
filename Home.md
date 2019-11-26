@@ -5,7 +5,7 @@ This tutorial shows FTC Blocks programmers how to use Timers.  If you're in a hu
 
 Many new Blocks programmers use the Sleep command (MyOpMode.sleep) as their only control of time.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Timers/Images/Using-Timers-in-Blocks/0100-Sleep.png|Sleep]]<p>
+<p align="center">[[/Images/Using-Timers-in-Blocks/0100-Sleep.png|Sleep]]<p>
 
 This is a very basic and common use of timed action in a linear Op Mode used for Autonomous.  It tells the robot to process **no new instructions** for the specified duration.
 
@@ -17,7 +17,7 @@ Timers provide a more flexible solution.
 
 In FTC Blocks, timer commands are found in menu at the left side, under Utilities, Time, ElapsedTime.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Timers/Images/Using-Timers-in-Blocks/0110-Time-Menu.png|]]<p>
+<p align="center">[[/Images/Using-Timers-in-Blocks/0110-Time-Menu.png|]]<p>
 
 In general you will create your own timer, then use pre-made commands or <u>methods</u> to access the contents of that timer.   This is not as simple as 'look at the clock' or 'look at the stopwatch' in real life.  There are more steps, based on the structure and protections of Object-Oriented Programming (OOP).  Java is an OOP language, and Blocks is based on Java.
 
@@ -26,7 +26,7 @@ In general you will create your own timer, then use pre-made commands or <u>meth
 
 The first step is to create a new timer <u>object</u>.  In Java, an Object is an <u>instance</u> or example of a Class.  FTC Blocks provides a class called ElapsedTime.  A class contains variables and methods (commands).  Your new timer is an instance of that class, inheriting its characteristics.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch", although Timers don't actually stop.
 
-<p align="center">[[https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Timers/Images/Using-Timers-in-Blocks/0120-set-myTimer.png|]]<p>
+<p align="center">[[/Images/Using-Timers-in-Blocks/0120-set-myTimer.png|]]<p>
 
 This is not the usual Blocks "Set" command.  Instead of assigning a number to a variable, this Block creates or <u>instantiates</u> a new object called myTimer.  The Java keyword <u>new</u> causes myTimer to be created as an instance of the class ElapsedTime.
 
