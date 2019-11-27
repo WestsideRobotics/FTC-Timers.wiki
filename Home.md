@@ -24,7 +24,9 @@ In general you will create your own timer, then use pre-made commands or <u>meth
 
 ### Create a Timer
 
-The first step is to create a new timer <u>object</u>.  In Java, an Object is an <u>instance</u> or example of a Class.  FTC Blocks provides a class called ElapsedTime.  A class contains variables and methods (commands).  Your new timer is an instance of that class, inheriting its characteristics.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch" (although Blocks timers don't actually stop).
+The first step is to create a new timer <u>object</u>.  Here we call the new timer object "myTimer".  You could think of it as "My New Stopwatch" (although Blocks timers don't actually stop).
+
+> Programming note: In Java, an Object is an <u>instance</u> or example of a Class.  FTC Blocks provides a class called ElapsedTime.  A class can contain variables and methods (commands).  Your new timer is an instance of that Java class, inheriting its characteristics.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0120-set-myTimer.png|]]<p>
 
@@ -137,22 +139,14 @@ It's recommended to instantiate a timer in the Initialize section, allowing re-u
 You might prefer to instantiate a timer only where needed.  It makes sense in this example, since a Match Timer will not be used more than once.  You get a Reset for free, saving one line of code.
 
 > Programming Tip: Boolean (true/false) Variables can be read directly by IF blocks, as shown in the above example.  The following two Blocks are equivalent.
-
-<p align="center">[[/Images/Using-Timers-in-Blocks/0460-Example-4-tip-true.png|]]<p>
-
-<i>Likewise, these two Blocks are equivalent.</i>
-
-<p align="center">[[/Images/Using-Timers-in-Blocks/0470-Example-4-tip-false.png|]]<p>
-
+> <p align="center">[[/Images/Using-Timers-in-Blocks/0460-Example-4-tip-true.png|]]<p>
+> Likewise, these two Blocks are equivalent.
+> <p align="center">[[/Images/Using-Timers-in-Blocks/0470-Example-4-tip-false.png|]]<p>
 > "IF EndgameHasStarted" is equivalent to "IF [EndgameHasStarted = TRUE]".  Likewise, "IF [NOT] EndGameHasStarted" is equivalent to "IF [EndgameHasStarted = FALSE]".
-
 > Carefully select the names of your Boolean variables, so your Op Modes are simple and easy to read.
 
-
 > Programming Tip: Similarly, the Logic Compare Block returns a Boolean value.  In the above example, the first IF-DO Blocks could be replaced with:
-
-<p align="center">[[/Images/Using-Timers-in-Blocks/0480-Example-4-tip-assign.png|]]<p>
-
+> <p align="center">[[/Images/Using-Timers-in-Blocks/0480-Example-4-tip-assign.png|]]<p>
 > Caution: this replacement is not exactly the same.  It can also assign False, where the original IF-DO did not handle the False scenario.  Programmers must consider these differences.
 
 ### 5. Device Timer in TeleOp
@@ -177,15 +171,15 @@ This returns the system-level time in Seconds, but with its native accuracy of N
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0610-Elapsed-start-System-nano.png|]]<p>
 
-From the ElapsedTime menu, the above Block creates a new timer using Seconds, initialized to the current time of the <u>system clock</u> or other input value.  
+From the ElapsedTime menu, the above Block creates a <u>new</u> timer using Seconds, initialized to the current time of the <u>system clock</u> or other input value.  
 
 This Block is intended to use only the indicated **system** input, for the timer to later return a correct **elapsed time**.  The faint/ghosted default input works the same as the bright purple input from the Time menu above ElapsedTime.
 
-Take great care if plugging in a raw number value.  This will **not** give a usable elapsed-time result later, since each new run of the Op Mode would start at a different time relative to the constantly running system clock.  But the StartTime method shown below would reflect the raw number input.  For example if the input is zero, the start time always shows as zero, and the elapsed-time method (.Time) returns the current **system clock** time.
+Take great care if plugging in a raw number value.  This will **not** give a usable elapsed-time result later, since each new run of the Op Mode would start at a different time relative to the constantly running system clock.  But the StartTime method shown below would reflect the raw number input.  For example if the input is zero, the start time always shows as zero, and an elapsed-time <u>getter</u> method (e.g. ElapsedTime.Time) returns the current **system clock** time.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0620-new-Elapsed-resolution.png|]]<p>
 
-The above Block also creates a new timer, allowing you to specify Seconds or Milliseconds as the unit provided by the new timer.  Most of the examples above use the basic version with a default resolution of Seconds.  Again, this choice affects only programming and display; the actual underlying timer accuracy is in Nanoseconds.  This command starts the timer at zero.
+The above Block also creates a <u>new</u> timer, allowing you to specify Seconds or Milliseconds as the unit provided by the new timer.  Most of the examples above use the basic version with a default resolution of Seconds.  Again, this choice affects only programming and display; the actual underlying timer accuracy is in Nanoseconds.  This command starts the timer at zero.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0630-Elapsed-StartTime.png|]]<p>
 
@@ -205,7 +199,7 @@ The above Block returns a <u>text</u> field indicating whether the timer was cre
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0670-Elapsed-log.png|]]<p>
 
-The above Block writes a message to the system log file, for later analysis.  The message shows the timer's current value, with a custom **text label** for easier identification in the (detailed) log file.  Elsewhere, this wiki describes downloading system logs for [Robot Controller (RC) phones](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Smartphone-Robot-Controller#Downloading-the-Log-File) and for [REV Control Hubs](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Control-Hub#Downloading-the-Log-File).
+The above Block writes a message to the system log file, for later analysis.  The message shows the timer's current value, with a custom **text label** for easier identification in the (detailed) log file.  Elsewhere, this FTC wiki describes downloading system logs for [Robot Controller (RC) phones](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Smartphone-Robot-Controller#Downloading-the-Log-File) and for [REV Control Hubs](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Control-Hub#Downloading-the-Log-File).
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0680-Elapsed-to-text.png|]]<p>
 
@@ -223,7 +217,9 @@ As shown above, use **Telemetry** to monitor the time between actions or inside 
 
 When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the <u>logging</u> option above.
 
-> Programming tip: Consider the user.  Telemetry can display Timer values in units of Seconds or Milliseconds, but always with its native Nanosecond accuracy.  The extra 6 or 9 digits make it hard to read the data on the DS screen.  Choose a suitable rounding level, such as 1 or 2 decimals for Seconds, or zero decimals for Milliseconds.
+> Programming tip: Consider the user.  Telemetry can display timer values in units of Seconds or Milliseconds, but always with its native Nanosecond accuracy.  The extra 6 or 9 digits make it hard to read the data on the DS screen.  From the Math menu choose a suitable rounding level, such as 1 or 2 decimals for Seconds, or zero decimals for Milliseconds.
+> <p align="center">[[/Images/Using-Timers-in-Blocks/0830-options-rounding.png|]]<p>
+
 
 Timers also offer many advanced capabilities in FTC robotics, including:
 
