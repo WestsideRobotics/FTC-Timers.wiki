@@ -109,7 +109,7 @@ Create the 'stopwatch' timer in the Initialize section, then reset (re-start) th
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0310-Example-2-duration.png|]]<p>
 
-Here the stored (final) timer value is displayed immediately as Telemetry.  For testing only, a long Sleep command can keep your Telemetry on the DS screen, before the Op Mode ends.
+Again, **timers don't stop**; all you can do is read the time value at one moment.  Here the stored (post-action) timer value is displayed immediately as Telemetry.  For testing only, a long Sleep command can keep your Telemetry on the DS screen, before the Op Mode ends.
 
 The example mentions "Optional loop here".  If the robot action is simple, a Repeat Loop allows you to monitor the stopwatch as the action continues.
 
