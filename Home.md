@@ -9,7 +9,7 @@ Many new Blocks programmers use the Sleep command (MyOpMode.sleep) as their only
 
 This is a very basic and common use of timed action in a linear Op Mode used for Autonomous.  It tells the robot to process **no new instructions** for the specified duration.
 
-But what if other activities need to happen, while that motor runs?  In Autonomous, for example, you might need to collect sensor data while the robot moves forward for 3 seconds.  In TeleOp, you might need to continue driving with gamepads while a CR servo rotates for 2 seconds.  The Sleep command will not allow this; "no new instructions".
+But what if other activities need to happen while that motor runs?  In Autonomous, for example, you might need to collect sensor data while the robot moves forward for 3 seconds.  In TeleOp, you might need to continue driving with gamepads while a CR servo rotates for 2 seconds.  The Sleep command will not allow this; "no new instructions".
 
 Timers provide a more flexible solution.
 
@@ -55,7 +55,7 @@ Instead you must use a built-in <u>method</u> or command, to <u>get</u> or retri
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0140-set-currentTime.png|]]<p>
 
-We can read this from right to left.  This Block uses a method or command named "Time"; you can consider it as "Get A Timer's Current Time Value".  Here the method gets the value from myTimer, and passes, or <u>returns</u>, it to the left.  On the left could be a variable to hold that number, or it could be another Block that accepts number input.
+We can read this from right to left.  This Block uses a method or command named "Time"; you can consider it as "Get A Timer's Current Time Value".  Here the method gets the value from myTimer and passes, or <u>returns</u>, it to the left.  On the left could be a variable to hold that number, or it could be another Block that accepts number input.
 
 The units will be Seconds or Milliseconds, based on how the timer was created.
 
@@ -76,6 +76,18 @@ You may find that a constantly changing time value causes programming or calcula
 <p align="center">[[/Images/Using-Timers-in-Blocks/0170-Telemetry-saved.png|]]<p>
 
 Here the Telemetry Block builds a message showing the variable currentTime, containing a value retrieved from your timer.  Although its value may be updating constantly in a Repeat loop, currentTime is not actually the running stopwatch.  Again, keep in mind that the variable holds a **fixed, saved value**.
+
+Telemetry can give a **final time report** from variables that recorded the duration of actions or time between actions.  When developing new Autonomous Op Modes, this tool can help you optimize performance and identify wasted time.
+
+<p align="center">[[/Images/Using-Timers-in-Blocks/0820-options-Telemetry3.png|]]<p>
+
+Telemetry can also be used after a loop to give a final time report, from variables that recorded times inside a loop.
+
+When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the <u>logging</u> option described far below.
+
+> Programming tip: Consider the user.  Telemetry can display timer values in units of Seconds or Milliseconds, but always with its native Nanosecond accuracy.  The extra 6 or 9 digits make it hard to read the data on the DS screen.  From the Math menu choose a suitable rounding level, such as 1 or 2 decimals for Seconds, or zero decimals for Milliseconds.
+> <p align="center">[[/Images/Using-Timers-in-Blocks/0830-options-rounding.png|]]<p>
+ &nbsp;<p>
 
 ### Timer Examples
 
@@ -208,20 +220,11 @@ The above Block returns a <u>text string</u>, converted from the timer's numeric
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0690-example-to-text.png|]]<p>
 
-### Timer Options and Potential
+### Multiple Timers and Potential Uses
 
 You can create and use **multiple timers**, resetting and reading them at various points in your Op Mode.  They can overlap, and have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
 
-As shown above, use **Telemetry** to monitor the time between actions or inside loops, and give a final time report.  When developing new Autonomous Op Modes, this tool can help you optimize performance and identify wasted time.
-
-<p align="center">[[/Images/Using-Timers-in-Blocks/0820-options-Telemetry3.png|]]<p>
-
-When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the <u>logging</u> option above.
-
-> Programming tip: Consider the user.  Telemetry can display timer values in units of Seconds or Milliseconds, but always with its native Nanosecond accuracy.  The extra 6 or 9 digits make it hard to read the data on the DS screen.  From the Math menu choose a suitable rounding level, such as 1 or 2 decimals for Seconds, or zero decimals for Milliseconds.
-> <p align="center">[[/Images/Using-Timers-in-Blocks/0830-options-rounding.png|]]<p>
-
-<br>This tutorial described basic use of Timers in Blocks programming.  Timers also offer many advanced capabilities in FTC robotics, including:<br>
+This tutorial described basic use of Timers in Blocks programming.  Timers also offer many **advanced capabilities** in FTC robotics, including:
 
 * stall detection
 * using gamepad buttons as analog inputs
