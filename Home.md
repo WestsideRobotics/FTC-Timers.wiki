@@ -1,5 +1,5 @@
 
-This tutorial shows FTC Blocks programmers how to use Timers.  If you're in a hurry (no time), skip to the [examples below](https://github.com/WestsideRobotics/FTC-Timers/wiki#timer-examples).  Java programmers may benefit from learning here how FTC timers work.
+This tutorial shows FTC Blocks programmers how to use Timers.  If you're in a hurry (**<i>no time</i>**), skip to the [examples below](#timer-examples).  Java programmers may benefit from learning here how FTC timers work.
 
 ### Why not Sleep?
 
@@ -81,7 +81,7 @@ Here the Telemetry Block builds a message showing the variable currentTime, cont
 
 Here are five common uses of timers in FTC:
 
-1. Loop until a time limit is reached.  Think of this as an alarm clock.
+[1.](#1.-loop-for-time) Loop until a time limit is reached.  Think of this as an alarm clock.
 2. Measure the length of time (until an action stops or occurs).  Think of this as a stopwatch.
 3. Safety timeout.  Think of this as a buzzer on Jeopardy!
 4. Match timer or countdown timer.
@@ -99,7 +99,7 @@ In the more formal, recommended version, create the timer in the Initialize sect
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0220-Example-1-loop-reset.png|]]<p>
 
-You may want to observe the timer doing its job, using Telemetry.
+Here is the full Op Mode with timed loop, including Telemetry.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0230-Example-1-loop-Telemetry.png|]]<p>
 
