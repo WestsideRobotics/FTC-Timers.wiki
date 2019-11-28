@@ -220,8 +220,8 @@ When testing your Op Mode, make sure the Telemetry message **stays on the screen
 > Programming tip: Consider the user.  Telemetry can display timer values in units of Seconds or Milliseconds, but always with its native Nanosecond accuracy.  The extra 6 or 9 digits make it hard to read the data on the DS screen.  From the Math menu choose a suitable rounding level, such as 1 or 2 decimals for Seconds, or zero decimals for Milliseconds.
 > <p align="center">[[/Images/Using-Timers-in-Blocks/0830-options-rounding.png|]]<p>
 
-
-Timers also offer many advanced capabilities in FTC robotics, including:
+<br>
+This tutorial described basic use of Timers in Blocks programming.  Timers also offer many advanced capabilities in FTC robotics, including:
 
 * stall detection
 * using gamepad buttons as analog inputs
