@@ -81,9 +81,9 @@ Telemetry can give a **final time report** from variables that recorded the dura
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0820-options-Telemetry3.png|]]<p>
 
-Telemetry can also be used after a loop to give a final time report, from variables that recorded times inside a loop.
+Telemetry can be used inside a Repeat loop to monitor changing time values, as shown in several Examples below.  Telemetry can also be used **after** a loop to give a final time report, from variables that recorded times **inside** the loop.
 
-When testing your Op Mode, make sure the Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the <u>logging</u> option described far below.
+When testing your Op Mode, make sure the final Telemetry message **stays on the screen** long enough to read it.  If this is not possible, or you are studying a sequence of very close events, consider the <u>logging</u> option described far below.
 
 > Programming tip: Consider the user.  Telemetry can display timer values in units of Seconds or Milliseconds, but always with its native Nanosecond accuracy.  The extra 6 or 9 digits make it hard to read the data on the DS screen.  From the Math menu choose a suitable rounding level, such as 1 or 2 decimals for Seconds, or zero decimals for Milliseconds.
 > <p align="center">[[/Images/Using-Timers-in-Blocks/0830-options-rounding.png|]]<p>
