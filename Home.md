@@ -1,7 +1,5 @@
 
-This tutorial shows FTC Blocks programmers how to use Timers.  If you're in a hurry (<i>no time</i>), skip to the [examples below](#timer-examples).
-
-Java programmers may benefit from learning here how FTC timers work.
+This tutorial shows FTC Blocks programmers how to use Timers.  If you're in a hurry (<i>no time</i>), skip to the [examples below](#timer-examples).  Java programmers may benefit from learning here how FTC timers work.
 
 ### Why not Sleep?
 
@@ -51,7 +49,7 @@ Note: this tutorial will reserve the term <i>clock</i> to mean only the high-lev
 
 ### What Time is It?
 
-It is important to understand that "myTimer" is simply the **<u>name</u>** of the timer or stopwatch, **<u>not the time value itself</u>**.  The Block is purple like other Variables, but trying to read "myTimer" as a number will not give you the time.
+It is important to understand that "myTimer" is the **<u>name</u>** of the timer or stopwatch, **<u>not the time value itself</u>**.  The Block is purple like other Variables, but trying to read "myTimer" as a number will not give you the time.
 
 Instead you must use a built-in <u>method</u> or command, to <u>get</u> or retrieve the contents of myTimer.  Here is the simplest way.
 
