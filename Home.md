@@ -1,5 +1,7 @@
 
-This tutorial shows FTC Blocks programmers how to use Timers.  If you're in a hurry (<i>no time</i>), skip to the [examples below](#timer-examples).  Java programmers may benefit from learning here how FTC timers work.
+This tutorial shows FTC Blocks programmers how to use Timers.  If you're in a hurry (<i>no time</i>), skip to the [examples below](#timer-examples).
+
+Java programmers may benefit from learning here how FTC timers work.
 
 ### Why not Sleep?
 
@@ -95,7 +97,7 @@ Here are five common uses of timers in FTC:
 
 [1. ](#1-loop-for-time)Loop until a time limit is reached.  Think of this as an alarm clock.<br>
 [2. ](#2-measure-duration-of-action)Measure the length of time (until an action stops or occurs).  Think of this as a stopwatch.<br>
-[3. ](#3-safety-timeout)Safety timeout.  Think of this as a buzzer on Jeopardy!<br>
+[3. ](#3-safety-timeout)Safety timeout.  Don't get stuck in a loop!<br>
 [4. ](#4-match-timer)Match timer or countdown timer.<br>
 [5. ](#5-device-timer-in-teleop)Device timer in TeleOp.
 
@@ -135,10 +137,11 @@ This is the same as 'Loop for Time', except the timer is not the **primary basis
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0410-Example-3-safety-timeout.png|]]<p>
 
-What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout can allow the Op Mode to continue safely.  Inside the loop, you may want to set a Variable indicating the **cause** of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of Autonomous or Endgame.
+What might cause a timeout?  Sensors failed, unexpected field condition, low battery, robot meets robot, etc.  If the Op Mode remains stuck in a Repeat Loop, the timeout can allow the Op Mode to continue safely.
+
+As noted by the blue comments, inside the loop you could to set a Variable indicating the **cause** of exiting the loop.  This information can be used immediately after the Loop, to carry out the best next action.  The next action might be to back up, try again, move on with other scoring attempts, re-establish the robot's location, or simply take no action until the end of Autonomous or Endgame.
 
 Test to make sure the safety time limit is **not shorter** than the intended action, under various conditions.
-
 
 ### 4. Match Timer
 
@@ -169,6 +172,8 @@ For TeleOp, an Op Mode typically runs all commands in a single overall Repeat Lo
 <p align="center">[[/Images/Using-Timers-in-Blocks/0550-Example-5-device.png|]]<p>
 
 The timer here is instantiated with time units or <u>resolution</u> of Milliseconds, rather than the default Seconds.  This affects only the programming and display aspects for convenience; the actual timer accuracy is in Nanoseconds.
+
+Timers can be used in the same way, also for Autonomous Op Modes written in a <u>State Machine</u> style.  This uses an iterative (looping) Op Mode that progresses sequentially through program steps, or states.
 
 This example also shows how to capture only the first moment of the button being pressed.  The continued pressing of the button is ignored, when the Boolean (true/false) variable CRservoIsRunning is set to True.  After 2 seconds of running, this Boolean "flag" is reset to False, which stops checking the timer and allows a fresh press of button B if desired.
 
