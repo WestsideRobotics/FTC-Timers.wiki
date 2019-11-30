@@ -184,13 +184,13 @@ Here are the other timer-related Blocks not yet discussed.  First, above the Ela
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0710-System-nanoTime.png|]]<p>
 
-This returns the system-level time in Seconds, but with its native accuracy of Nanoseconds.  The system timer is a high-level clock that runs independently from the Op Mode and the FTC apps, and cannot be reset in the Op Mode.  A millisecond is 1/1000 of a second, a microsecond is 1/1000 of a millisecond, and a nanosecond is 1/1000 of a microsecond.
+This returns the system-level time in Nanoseconds, to be used for elapsed-time calculations.  The system timer is a high-level clock that runs independently from the Op Mode and the FTC apps, and cannot be reset in the Op Mode.  A millisecond is 1/1000 of a second, a microsecond is 1/1000 of a millisecond, and a nanosecond is 1/1000 of a microsecond.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0610-Elapsed-start-System-nano.png|]]<p>
 
 From the ElapsedTime menu, the above Block creates a <u>new</u> timer using Seconds, initialized to the input value.  When using the indicated default **system** input, this Block is the same as the common "new ElapsedTime" Block used throughout this tutorial.  In either case, the timer will later return a correct **elapsed time**.  The faint/ghosted default input works the same as the bright purple input from the Time menu above ElapsedTime.
 
-This Block does allow plugging in a different starting time as a raw number, but take great care.  This will **not** give a usable elapsed-time result later, since each new run of the Op Mode would start at a different time relative to the constantly running system clock.  But the StartTime method shown below would reflect the raw number input in Nanoseconds.  For example if the input is zero, the start time always shows as zero, and an elapsed-time <u>getter</u> method (e.g. ElapsedTime.Time) returns the current **system clock** time.
+This Block does allow plugging in a different starting time as a raw number in Nanoseconds, but take great care.  This will **not** give a usable elapsed-time result later, since each new run of the Op Mode would start at a different time relative to the constantly running system clock.  But the StartTime method shown below would reflect the raw number input.  For example if the input is zero, the start time always shows as zero, and an elapsed-time <u>getter</u> method (e.g. ElapsedTime.Time) returns the current **system clock** time.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0620-new-Elapsed-resolution.png|]]<p>
 
