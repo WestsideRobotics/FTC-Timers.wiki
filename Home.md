@@ -55,13 +55,13 @@ Instead you must use a built-in <u>method</u> or command, to <u>get</u> or retri
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0140-set-currentTime.png|]]<p>
 
-The green Block uses an **Elapsed Time** method named "Time"; you can consider it as "Get A Timer's Current Elapsed Time Value".  **<u>Elapsed time</u> means the time that has passed since the timer was created or last reset, whichever was later.**  You might prefer to ignore the system time and think of timers as counting **from zero**.  That outlook or model does work, but the actual process is to subtract the starting system time from the current system time.  This tutorial will often refer to elapsed time as simply "time".
+The green Block uses an **Elapsed Time** method named "Time"; you can consider it as "Get A Timer's Current Elapsed Time Value".  **<u>Elapsed time</u> means the time that has passed since the timer was created or last reset, whichever was later.**  You might prefer to ignore the system time and think of timers as counting **from zero**.  That outlook or model does work, but keep in mind the actual process is to subtract the starting system time from the current system time.  This tutorial will often refer to elapsed time as simply "time".
 
 We can read the above Blocks from right to left.  The "Time" method gets the time value from myTimer and passes, or <u>returns</u>, the calculated Elapsed Time to the left.  On the left could be a variable to hold that number, or it could be another Block that accepts number input.
 
 The units will be Seconds or Milliseconds, based on how the timer was created.
 
-Here the variable "currentTime" receives and holds the number of seconds (or milliseconds) that myTimer has been running, basically starting from zero as noted above.  Finally you have the number you want, but remember that this number is **fixed**, not changing.  It was the time value at the exact moment you checked myTimer.
+Here the variable "currentTime" receives and holds the number of seconds (or milliseconds) that myTimer has been running, effectively starting from zero as noted above.  Finally you have the number you want, but remember that this number is **fixed**, not changing.  It was the time value at the exact moment you checked myTimer.
 
 ### Telemetry
 
@@ -116,7 +116,7 @@ In the more formal recommended version, create the timer in the Initialize secti
 
 ### 2. Measure Duration of Action
 
-Create the 'stopwatch' timer in the Initialize section, then reset (re-start) that timer when a robot action begins. When the robot action is finished (not based on time), store the timer value in a Variable.  Here is a simple Autonomous example.
+Create the 'stopwatch' timer in the Initialize section, then **reset** that timer when a robot action begins. When the robot action is finished (not based on time), store the elapsed-time value in a Variable.  Here is a simple Autonomous example.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0310-Example-2-duration.png|]]<p>
 
@@ -138,7 +138,7 @@ Test to make sure the safety time limit is **not shorter** than the intended act
 
 ### 4. Match Timer
 
-Your Op Mode can monitor the time since the start of Autonomous or TeleOp, and give warnings or take action accordingly.  It can also can 'lock out' or prevent certain actions until a specific time in TeleOp, to reduce driver error. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
+Your Op Mode can monitor the elapsed time since the start of Autonomous or TeleOp, and give warnings or take action accordingly.  It can also can 'lock out' or prevent certain actions until a specific time in TeleOp, to reduce driver error. Example from Rover Ruckus: don't begin the "hang" before Endgame.  Or, from SKYSTONE: don't release the spring-powered Loading Zone extender before Endgame.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0450-Example-4-match.png|]]<p>
 
@@ -166,7 +166,7 @@ For TeleOp, an Op Mode typically runs all commands in a single overall Repeat Lo
 
 The timer here is instantiated with time units or <u>resolution</u> of Milliseconds, rather than the default Seconds.  This affects only the programming and display aspects for convenience; the actual timer accuracy is in Nanoseconds.
 
-Timers can be used in the same way also for Autonomous Op Modes written in a <u>State Machine</u> style.  This uses an iterative (looping) Op Mode that progresses sequentially through program steps, or states.
+Timers can be used in this way also for Autonomous Op Modes written in a <u>State Machine</u> style, where an iterative (looping) Op Mode progresses sequentially through program steps, or states.
 
 This example also shows how to capture only the first moment of the button being pressed.  The continued pressing of the button is ignored, when the Boolean (true/false) variable CRservoIsRunning is set to True.  After 2 seconds of running, this Boolean "flag" is reset to False, which stops checking the timer and allows a fresh press of button B if desired.
 
@@ -174,9 +174,9 @@ This example also shows how to capture only the first moment of the button being
 
 <br>
 
-> **Programming note:** A refinement would **require** button B's release before allowing a restart of the CR servo.  This would protect against a double-activation caused by a very long button press.
+> **Programming note:** An advanced refinement would **require** button B's release before allowing a restart of the CR servo.  This would protect against a double-activation caused by a very long button press.
 
- &nbsp;<p>
+&nbsp;<p>
 
 ### Other Timer Blocks
 
@@ -184,7 +184,7 @@ Here are the other timer-related Blocks not yet discussed.  First, above the Ela
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0710-System-nanoTime.png|]]<p>
 
-This returns the system-level time in Seconds, but with its native accuracy of Nanoseconds.  The system timer is a high-level clock that runs independently from the Op Mode and the FTC apps, and cannot be reset in the Op Mode.  A millisecond is 1/1000 of a second, a microsecond is 1/1000 of a millisecond, and a nanosecond is 1/1000 of a microsecond.  Display this number with Telemetry, if you like seeing lots of decimal places.
+This returns the system-level time in Seconds, but with its native accuracy of Nanoseconds.  The system timer is a high-level clock that runs independently from the Op Mode and the FTC apps, and cannot be reset in the Op Mode.  A millisecond is 1/1000 of a second, a microsecond is 1/1000 of a millisecond, and a nanosecond is 1/1000 of a microsecond.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0610-Elapsed-start-System-nano.png|]]<p>
 
