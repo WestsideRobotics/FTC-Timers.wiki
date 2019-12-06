@@ -222,6 +222,14 @@ The above Block returns a <u>text string</u>, converted from the timer's numeric
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0690-example-to-text.png|]]<p>
 
+Lastly,there is a time-related Block in the LinearOpMode menu (top of list at left side).  This method, called 'getRuntime', returns the time in Seconds since the Op Mode was started by pressing the INIT button.
+
+<p align="center">[[/Images/Using-Timers-in-Blocks/0700-get-Runtime.png|]]<p>
+
+Think of Runtime as a timer instantiated as the first action in the initialize section of your Op Mode -- except it can only be read, and <u>cannot be reset</u>.  Runtime is not affected by pressing the START button.  Since Runtime already starts from zero, this block can be used directly in Math, Logic and Telemetry operations without needing an ElapsedTime method to retrieve its contents.
+
+&nbsp;<p>
+
 ### Multiple Timers and Potential Uses
 
 You can create and use **multiple timers**, resetting and reading them at various points in your Op Mode.  They can overlap, and have no effect on each other.  It's best to give them meaningful names, like LifterLoopTimer or TimeSinceStart or GrabberSafetyTimer.
