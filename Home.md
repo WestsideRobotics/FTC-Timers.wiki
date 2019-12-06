@@ -222,7 +222,7 @@ The above Block returns a <u>text string</u>, converted from the timer's numeric
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0690-example-to-text.png|]]<p>
 
-Lastly,there is a time-related Block in the LinearOpMode menu (top of list at left side).  This method, called 'getRuntime', returns the time in Seconds since the Op Mode was started by pressing the INIT button.
+Lastly, there is a time-related Block in the LinearOpMode menu (top of list at left side).  This method, called 'getRuntime', returns the time in Seconds since the Op Mode was started by pressing the INIT button.
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0700-get-Runtime.png|]]<p>
 
