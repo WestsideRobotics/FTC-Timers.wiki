@@ -226,7 +226,7 @@ Lastly, there is a time-related Block in the LinearOpMode menu (top of list at l
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0700-get-Runtime.png|]]<p>
 
-Think of Runtime as a timer instantiated as the first action in the initialize section of your Op Mode -- except it can only be read, and <u>cannot be reset</u>.  Runtime is not affected by pressing the START button.  Since Runtime already starts from zero, this block can be used directly in Math, Logic and Telemetry operations without needing an ElapsedTime method to retrieve its contents.
+Think of Runtime as a special timer instantiated as the first action in the initialize section of your Op Mode -- except it can only be read, and <u>cannot be reset</u>.  Runtime starts from zero and is not affected by pressing the START button.  None of the above ElapsedTime methods can operate on Runtime; it's not an instance of that class.  However the getRuntime Block **can be used directly** in Math, Logic and Telemetry operations without needing an ElapsedTime method to retrieve its contents.
 
 &nbsp;<p>
 
