@@ -214,7 +214,7 @@ The above Block returns a <u>text</u> field indicating whether the timer was cre
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0670-Elapsed-log.png|]]<p>
 
-The above Block writes a message to the system log file, for later analysis.  The message shows the timer's current elapsed time in its specified units, preceded by "TIMER:" and a custom **text label** for identification in the (very detailed) log file.  Elsewhere this FTC wiki describes downloading system logs for [Robot Controller (RC) phones](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Smartphone-Robot-Controller#Downloading-the-Log-File) and for [REV Control Hubs](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Control-Hub#Downloading-the-Log-File).
+The above Block writes a message to the system log file, for later analysis.  The message shows the timer's current elapsed time in its specified units, preceded by "TIMER:" and a custom **text label** for identification in the (very detailed) log file.  Logging can be a useful substitute for Telemetry, when studying a sequence of very close events, disconnected events, or rare events.  Elsewhere this FTC wiki describes downloading system logs for [Robot Controller (RC) phones](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Smartphone-Robot-Controller#Downloading-the-Log-File) and for [REV Control Hubs](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Managing-a-Control-Hub#Downloading-the-Log-File).
 
 <p align="center">[[/Images/Using-Timers-in-Blocks/0680-Elapsed-to-text.png|]]<p>
 
