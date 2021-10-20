@@ -1,4 +1,6 @@
 
+# Using Timers in FTC Blocks
+
 This tutorial shows FTC Blocks programmers how to use Timers.  If you're in a hurry (<i>no time</i>), skip to the [examples below](#timer-examples).  Java programmers may benefit from learning here how FTC timers work.
 
 ### Why not Sleep?
